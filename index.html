@@ -7,6 +7,10 @@
 <meta name="description" content="수영로교회 청년1팀 야베스 27기 새내기를 위한 안내 가이드">
 <meta property="og:title" content="야베스 새내기 안내 가이드">
 <meta property="og:description" content="수영로교회 청년1팀 야베스 27기 새내기를 위한 안내 가이드">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://yesjjuunn.github.io/jabez-guide/church.jpg">
+<meta property="og:image:width" content="1586">
+<meta property="og:image:height" content="992">
 <link rel="icon" type="image/png" href="logo.png">
 <style>
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
@@ -133,7 +137,7 @@ nav.top .wrap { display: flex; align-items: center; gap: 18px; height: 56px; }
 
 /* Schedule */
 .sched { text-align: center; padding-block: clamp(56px, 9vw, 96px); display: flex; flex-direction: column; gap: 6px; align-items: center; }
-.sched .row { font-family: var(--serif); font-size: clamp(20px, 3.2vw, 28px); line-height: 1.45; color: var(--mist); }
+.sched .row { font-family: var(--serif); font-size: clamp(20px, 3.2vw, 28px); line-height: 1.45; color: var(--stone); }
 .sched .row.main { color: var(--ink); }
 .sched .row small { display: block; font-family: var(--sans); font-size: 12.5px; color: var(--stone); margin-bottom: 14px; }
 
@@ -257,6 +261,108 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 30; pointer-event
   70% { clip-path: inset(0 0 0 0 round 14px); filter: blur(1px); transform: scale(.995); }
   100% { opacity: 1; clip-path: inset(0 0 0 0 round 14px); filter: none; transform: none; } }
 @media (prefers-reduced-motion: reduce) { #intro { display: none; } }
+/* ===== 폰: 글을 줄이고 여백을 늘린다 ===== */
+.en { display: block; }
+@media (max-width: 640px) {
+  .lg { display: none; }
+  .cards .card { aspect-ratio: 3 / 2; }
+  .cards .card .who { font-size: 12.5px; }
+  .sched { gap: 14px; }
+  .sched .row { font-size: 21px; }
+  .sched .row small { font-size: 14px; margin: 2px 0 12px; }
+  .tile { min-height: 84px; justify-content: center; }
+  .tile b { font-size: 15px; line-height: 1.5; }
+  .tile span { display: none; }
+  .kinds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .env { padding: 48px 10px 16px; text-align: center; }
+  .env small, .env span { display: none; }
+  .env b { font-size: 16px; }
+  .mail-note, .steps span, .more span { font-size: 14px; }
+  .chips { gap: 5px; }
+  .chip { padding: 0 11px; }
+}
+.tabbar { display: none; }
+@media (max-width: 640px) {
+  body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+  .back-home { display: none !important; }
+  .tabbar { position: fixed; z-index: 20; inset: auto 0 0; display: grid; grid-template-columns: repeat(5, 1fr); background: #FFFDF6; border-top: 1px solid #E6DCCB; padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .tabbar a { white-space: nowrap; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; line-height: 1.2; color: #6E625A; text-decoration: none; }
+  .tabbar svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .tabbar a[aria-current] { color: #9C3F22; font-weight: 700; }
+}
+
+.cal { display: none; }
+.next { display: none; }
+#sheet { display: none; }
+@media (max-width: 640px) {
+  nav.top { position: static; }
+  html { scroll-behavior: auto; }
+  nav.top .links { display: none; }
+  body.app > [data-tab]:not(.on) { display: none; }
+  .hero { min-height: 380px; }
+  .hero-copy { padding-bottom: 26px; gap: 14px; }
+  .hero .btn-light { display: none; }
+  .next:not([hidden]) { display: block; padding-top: 14px; }
+  .next-card { background: var(--paper-2); border: 1px solid var(--rule); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 4px; }
+  .next-card .label { font-size: 13px; color: var(--rust); letter-spacing: 0; }
+  .next-card b { font-family: var(--serif); font-weight: 500; font-size: 24px; line-height: 1.35; }
+  .next-card p { color: var(--stone); font-size: 15px; }
+  .next-go { display: flex; align-items: center; gap: 18px; margin-top: 12px; font-size: 14px; }
+  .next-go a { min-height: 44px; display: inline-flex; align-items: center; }
+  .next-go .btn-dark { font-size: 14px; align-self: auto; }
+  .situ, .more { padding-block: 44px; border-top: 0; }
+  .more { padding-top: 0; }
+  .statement { padding-top: 40px; }
+  /* 용어사전과 섬기는 국: 작은 버튼을 누르면 바로 아래 설명이 바뀐다. 모양은 우체통의 행사별 버튼과 같다 */
+  .picked { display: none !important; }
+  .pks { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pk { font: inherit; font-size: 14.5px; line-height: 1.4; color: var(--ink); min-height: 44px; padding: 0 15px; background: var(--paper-2); border: 1px solid #DDD2BD; border-radius: 999px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .pk[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+  .say { display: grid; margin-top: 12px; background: var(--paper-2); border: 1px solid var(--rule); border-radius: 14px; padding: 15px 17px; font-size: 15px; }
+  .say > div { grid-area: 1 / 1; visibility: hidden; } /* 모두 같은 칸에 겹쳐 두어 눌러도 높이가 흔들리지 않는다 */
+  .say > .on { visibility: visible; }
+  .say p { margin: 0; }
+  .say .meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 12px; font-size: 13px; color: var(--stone); }
+  .say .meta a { color: var(--ink); min-height: 44px; display: inline-flex; align-items: center; }
+  /* 모임: 달력과 모임 안내를 한 장으로 */
+  .sched { text-align: left; display: block; padding-block: 26px 40px; }
+  .sched > .label { display: block; font-family: var(--serif); font-size: 24px; line-height: 1.35; letter-spacing: 0; color: var(--ink); }
+  .sched .row { display: grid; grid-template-columns: 92px minmax(0, 1fr); column-gap: 10px; align-items: baseline; background: var(--paper-2); border: solid var(--rule); border-width: 1px 1px 0; padding: 8px 14px; line-height: 1.4; color: var(--ink); }
+  .sched .row:last-child { border-bottom-width: 1px; border-radius: 0 0 14px 14px; }
+  .sched .dot-sep { display: none; }
+  .sched .when { font-family: var(--sans); font-size: 13px; color: var(--rust); }
+  .sched .row .what { font-size: 16px; font-weight: 500; }
+  .sched .row small { grid-column: 2; margin: 0; font-size: 13px; line-height: 1.45; }
+  .cal:not([hidden]) { display: block; background: var(--paper-2); border: 1px solid var(--rule); border-bottom: 0; border-radius: 14px 14px 0 0; padding: 4px 10px 12px; }
+  .cal button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .cal-top { display: flex; align-items: center; justify-content: space-between; }
+  .cal-top b { font-family: var(--serif); font-weight: 500; font-size: 18px; }
+  .cal-top button { width: 44px; height: 44px; font-size: 26px; line-height: 1; }
+  .cal-week, .cal-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; }
+  .cal-week { font-size: 12px; color: var(--stone); padding-block: 4px; }
+  .cal-days button { width: 100%; height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border-radius: 12px; font-size: 15px; line-height: 1.2; }
+  .cal-days .today { color: var(--rust); font-weight: 700; }
+  .cal-days button:disabled { cursor: default; }
+  .cal-days i { display: flex; justify-content: center; flex-wrap: wrap; gap: 2px 3px; width: 100%; height: 12px; }
+  u.sp { display: block; width: 22px; height: 5px; border-radius: 3px; }
+  u.sp.pray { background: #7FB04E; } u.sp.school { background: #EFAE3A; } u.sp.first { background: #E8502C; } u.sp.fest { background: #E58BC0; } u.sp.night { background: #46557A; } u.sp.jabez { background: #9A6FB8; }
+  .cal-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; margin: 6px 0 0; font-size: 12px; line-height: 1.6; color: var(--stone); }
+  .cal-key span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .cal-key u.sp { width: 12px; }
+  .day-ev { border-top: 1px solid var(--rule); padding-block: 14px; }
+  .day-ev b { display: block; margin-top: 6px; font-family: var(--serif); font-weight: 500; font-size: 19px; }
+  #sheet .day-ev p { font-size: 15px; color: var(--stone); }
+  #sheet[open] { display: block; position: fixed; inset: auto 0 0; width: 100%; max-width: none; margin: 0; border: 0; border-radius: 20px 20px 0 0; background: var(--paper-2); color: var(--ink); padding: 22px 22px calc(30px + env(safe-area-inset-bottom, 0px)); max-height: 80vh; overflow-y: auto; animation: sheetUp .28s ease-out; }
+  #sheet::backdrop { background: rgba(34, 28, 25, .45); }
+  #sheet h2 { margin: 0 52px 10px 0; font-family: var(--serif); font-weight: 500; font-size: 24px; }
+  #sheet p, #sheet dd { margin: 0; font-size: 16px; }
+  #sheet .meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 16px; font-size: 14px; color: var(--stone); }
+  #sheet .meta a { color: var(--ink); min-height: 44px; display: inline-flex; align-items: center; }
+  #sheet .meta span { display: inline-flex; align-items: center; }
+  .sheet-x { position: absolute; right: 12px; top: 12px; width: 44px; height: 44px; border: 0; background: none; color: var(--ink); font-size: 26px; line-height: 1; cursor: pointer; }
+}
+@keyframes sheetUp { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { #sheet[open] { animation: none; } }
 </style>
 </head>
 <body>
@@ -274,8 +380,8 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 30; pointer-event
     <div class="links">
       <a href="#situ">상황별 안내</a>
       <a href="#mailbox">우체통</a>
-      <a href="find.html">시설 찾기</a>
       <a href="#words">용어사전</a>
+      <a href="find.html">시설 찾기</a>
       <a class="wide" href="talk.html">나눔 도구</a>
       <a class="wide" href="mbti.html">MBTI 성경 인물</a>
     </div>
@@ -297,7 +403,11 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 30; pointer-event
   </div>
 </div>
 
-<section class="gut statement">
+<section class="gut next" id="next" aria-label="다음 모임" hidden>
+  <div class="wrap next-card"><span class="label">다음 모임 · <span id="next-when"></span></span><b id="next-name"></b><p id="next-info"></p><div class="next-go"><a class="btn-dark" href="find.html">가는 길 찾기</a><a href="#worship">전체 모임 보기</a></div></div>
+</section>
+
+<section class="gut statement" id="about">
   <div class="wrap">
     <p>야베스는 20~26세 청년들이 하나님 나라를 준비하며 살아내는 공동체예요. 예배로 하나님을 만나고, 삶으로 복음을 살아내요.</p>
     <div class="src"><span>역대상 4:9-10</span><a href="https://www.instagram.com/jabez4910" target="_blank" rel="noopener">@jabez4910</a></div>
@@ -307,13 +417,13 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 30; pointer-event
 <section class="gut" aria-label="사역 목표">
   <div class="wrap cards">
     <article class="card"><svg class="weave" aria-hidden="true"><filter id="w1"><feTurbulence type="fractalNoise" baseFrequency=".006 .22" numOctaves="3" seed="3"/><feColorMatrix values="0 0 0 0 .16  0 0 0 0 .21  0 0 0 0 .32  0 0 0 -1.4 1.25"/></filter><rect width="100%" height="100%" fill="#46557A"/><rect width="100%" height="100%" filter="url(#w1)"/></svg>
-      <p class="q">"예배와 모임의 활성화"</p><p class="who">사역 목표 1<br>Activation of worship and meeting</p></article>
+      <p class="q">"예배와 모임의 활성화"</p><p class="who">사역 목표 1<span class="lg en">Activation of worship and meeting</span></p></article>
     <article class="card"><svg class="weave" aria-hidden="true"><filter id="w2"><feTurbulence type="fractalNoise" baseFrequency=".02 .05" numOctaves="3" seed="8"/><feColorMatrix values="0 0 0 0 .3  0 0 0 0 .32  0 0 0 0 .2  0 0 0 -1.3 1.2"/></filter><rect width="100%" height="100%" fill="#7C7F58"/><rect width="100%" height="100%" filter="url(#w2)"/></svg>
-      <p class="q">"재생산 양육 사이클"</p><p class="who">사역 목표 2<br>Reproductive training cycle</p></article>
+      <p class="q">"재생산 양육 사이클"</p><p class="who">사역 목표 2<span class="lg en">Reproductive training cycle</span></p></article>
     <article class="card"><svg class="weave" aria-hidden="true"><filter id="w3"><feTurbulence type="fractalNoise" baseFrequency=".004 .3" numOctaves="3" seed="12"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .2  0 0 0 0 .1  0 0 0 -1.5 1.3"/></filter><rect width="100%" height="100%" fill="#B4532E"/><rect width="100%" height="100%" filter="url(#w3)"/></svg>
-      <p class="q">"복음 전파 다이내믹"</p><p class="who">사역 목표 3<br>Dynamic Evangelism</p></article>
+      <p class="q">"복음 전파 다이내믹"</p><p class="who">사역 목표 3<span class="lg en">Dynamic Evangelism</span></p></article>
     <article class="card"><svg class="weave" aria-hidden="true"><filter id="w4"><feTurbulence type="fractalNoise" baseFrequency=".008 .18" numOctaves="3" seed="21"/><feColorMatrix values="0 0 0 0 .18  0 0 0 0 .24  0 0 0 0 .28  0 0 0 -1.4 1.25"/></filter><rect width="100%" height="100%" fill="#4E5E66"/><rect width="100%" height="100%" filter="url(#w4)"/></svg>
-      <p class="q">"사람 중심 코이노니아"</p><p class="who">사역 목표 4<br>Person-centered Koinonia</p></article>
+      <p class="q">"사람 중심 코이노니아"</p><p class="who">사역 목표 4<span class="lg en">Person-centered Koinonia</span></p></article>
   </div>
 </section>
 
@@ -344,11 +454,17 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 30; pointer-event
 <section class="gut" id="worship" aria-label="예배와 모임 안내">
   <div class="wrap sched">
     <span class="label" style="margin-bottom:14px">예배와 모임 안내</span>
-    <p class="row main">주일 오후 5시 · 야베스 예배<small>본당 지하 1층 사랑홀 · 예배 전 기도회 4시 45분쯤</small></p>
-    <p class="row main">주일 오후 3시 · 사랑모임<small>본당 지하 1층 사랑부실 · 가장 작은 소그룹인 사랑에서 함께 나누고 교제해요. 새내기도 예배와 사랑모임에 함께하며 적응해요.</small></p>
-    <p class="row">금요일 저녁 7시 · 하트기도회<small>교육관 7층 제자홀</small></p>
-    <p class="row">매일 새벽 5시 · 업드림 새벽예배<small>교육관 6층 열매홀</small></p>
-    <p class="row">매달 마지막 주 · 더원예배<small>부울경 청년연합예배를 우리 교회에서 드려요</small></p>
+    <div class="cal" id="calendar" role="group" aria-label="일정 달력" hidden>
+      <div class="cal-top"><button type="button" data-move="-1" aria-label="이전 달">&#8249;</button><b id="cal-month" aria-live="polite"></b><button type="button" data-move="1" aria-label="다음 달">&#8250;</button></div>
+      <div class="cal-week" aria-hidden="true"><span>주일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+      <div class="cal-days" id="cal-days"></div>
+      <p class="cal-key" id="cal-key"></p>
+    </div>
+    <p class="row main"><span class="when">주일 오후 5시</span><span class="dot-sep"> · </span><span class="what">야베스 예배</span><small>본당 지하 1층 사랑홀 · 예배 전 기도회 4시 45분쯤</small></p>
+    <p class="row main"><span class="when">주일 오후 3시</span><span class="dot-sep"> · </span><span class="what">사랑모임</span><small>본당 지하 1층 사랑부실<span class="lg"> · 가장 작은 소그룹인 사랑에서 함께 나누고 교제해요. 새내기도 예배와 사랑모임에 함께하며 적응해요.</span></small></p>
+    <p class="row"><span class="when">금요일 저녁 7시</span><span class="dot-sep"> · </span><span class="what">하트기도회</span><small>교육관 7층 제자홀</small></p>
+    <p class="row"><span class="when">매일 새벽 5시</span><span class="dot-sep"> · </span><span class="what">업드림 새벽예배</span><small>교육관 6층 열매홀</small></p>
+    <p class="row"><span class="when">매달 마지막 주</span><span class="dot-sep"> · </span><span class="what">더원예배</span><small>부울경 청년연합예배를 우리 교회에서 드려요</small></p>
   </div>
 </section>
 
@@ -421,7 +537,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 30; pointer-event
       <div><dt>사랑장</dt><dd>사랑을 맡아 이끄는 역할이에요.</dd></div>
       <div><dt>국</dt><dd>야베스를 섬기는 사역 팀이에요. 국장과 국원으로 이뤄져요.</dd></div>
       <div><dt>임원단</dt><dd>회장 1명, 부회장 5명, 총무, 회계, 서기와 부임원들로 이뤄진 야베스 운영진이에요.</dd></div>
-      <div><dt>기수</dt><dd>같은 해에 스무 살이 되는 동기끼리 붙는 번호예요. 내년에 스무 살이 되는 새내기가 27기예요.</dd></div>
+      <div><dt>기수</dt><dd>같은 해에 스무 살이 되는 동기끼리 붙는 번호예요. 2027년에 스무 살이 되는 새내기가 27기예요.</dd></div>
     </dl>
   </div>
 </section>
@@ -786,6 +902,97 @@ void main() {
     const max = Math.max(1, food[0][1]);
     foodBox.innerHTML = '<div class="rank"><h4>많이 나온 먹고 싶은 메뉴</h4>' + food.map(f => '<div class="bar"><b>' + esc(f[0]) + '</b><span><i style="width:' + Math.max(4, Math.round(f[1] / max * 100)) + '%"></i></span><em>' + f[1] + '</em></div>').join('') + '</div>';
   }).catch(err => console.warn('[mailbox] 메뉴 순위를 못 불러왔어요', err));
+})();
+</script>
+<dialog id="sheet" aria-labelledby="sheet-t"><button type="button" class="sheet-x" aria-label="닫기">&times;</button><h2 id="sheet-t"></h2><div id="sheet-b"></div></dialog>
+<nav class="tabbar" aria-label="아래 메뉴"><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5.5v-6h-5v6H4z"/></svg>홈</a><a href="#worship"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>모임</a><a href="#words"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.500 4 5v13.500c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500V20"/></svg>알아보기</a><a href="#mailbox"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="6" width="17" height="12.500" rx="2"/><path d="m4 7.500 8 6 8-6"/></svg>우체통</a><a href="find.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>시설 찾기</a></nav>
+<script>
+/* 폰: 앱처럼 아래 메뉴로 화면을 나누고, 달력 날짜는 아래에서 올라오는 창으로, 국과 용어는 버튼 아래에 보여 준다. 스크립트가 없으면 한 페이지로 모두 보인다 */
+(function () {
+  const $ = s => document.querySelector(s);
+  // 다음 모임: 요일(0=주일), 시, 이름, 장소, 달력 색. 매일 있는 새벽예배와 날짜가 정해지지 않은 더원예배는 뺀다
+  const MEET = [[0, 15, '사랑모임', '주일 오후 3시 · 본당 지하 1층 사랑부실', 'school'], [0, 17, '야베스 예배', '주일 오후 5시 · 본당 지하 1층 사랑홀', 'jabez'], [5, 19, '하트기도회', '금요일 저녁 7시 · 교육관 7층 제자홀', 'pray'], [5, 20 + 50 / 60, '금요철야', '금요일 저녁 8시 50분 · 본당 2층 은혜홀', 'night']];
+  // 2027-01-03 까지는 새내기가 처음 만나는 날을 알려 주고, 그 뒤에는 매주 모임을 알려 준다
+  const FIRST = ['2027-01-03', '새내기 야베스 첫 예배', '1월 3일 주일 오후 5시 · 본당 지하 1층 사랑홀<br>오후 3시에는 사랑부실에서 27기 학교'];
+  window.nextMeet = now => { const k = new Date(now + 324e5), h = k.getUTCHours() + k.getUTCMinutes() / 60, s = iso(+k); // 한국 시각
+    if (s <= FIRST[0]) return { name: FIRST[1], info: FIRST[2], d: (Date.parse(FIRST[0]) - Date.parse(s)) / DAY };
+    const { m, d } = MEET.map(m => ({ m, d: (m[0] - k.getUTCDay() + 7) % 7 || (h < m[1] ? 0 : 7) })).sort((a, b) => a.d - b.d || a.m[1] - b.m[1])[0];
+    const e = EVENTS.find(e => e[0] === iso(+k + d * DAY) && e[3] === m[4]); // 그날 달력에 다른 이름(27기 학교)으로 있으면 그 이름으로
+    return { name: e ? e[2] : m[2], info: e && e[4] || m[3], d }; };
+  const showNext = () => { const { name, info, d } = nextMeet(Date.now());
+    $('#next-when').textContent = d ? d === 1 ? '내일' : d + '일 뒤' : '오늘'; $('#next-name').textContent = name; $('#next-info').innerHTML = info; $('#next').hidden = false; };
+
+  // 달력 일정: [시작 날짜, 끝 날짜, 이름, 색, 시간과 장소]. 확인된 것만 넣는다. 여기에 일정이 있는 달은 이 일정만 보여 준다
+  const D = (days, name, c, info = '') => days.map(d => ['2027-01-' + d, '2027-01-' + d, name, c, info]);
+  const EVENTS = [
+    ...D(['03', '10', '17'], '27기 학교', 'school', '주일 오후 3시 · 본당 지하 1층 사랑부실 · 새내기 전용'),
+    ...D(['03'], '새내기 야베스 첫 예배', 'first', '주일 오후 5시 · 본당 지하 1층 사랑홀'),
+    ...D(['08', '15', '22', '29'], '하트기도회', 'pray', '금요일 저녁 7시 · 교육관 7층 제자홀'),
+    ...D(['08', '15', '22', '29'], '금요철야', 'night', '금요일 저녁 8시 50분 · 본당 2층 은혜홀'),
+    ...D(['24'], '27기 축제', 'fest'),
+    ...D(['10', '17', '24', '31'], '야베스 예배', 'jabez', '주일 오후 5시 · 본당 지하 1층 사랑홀')
+  ].sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
+  const iso = t => new Date(t).toISOString().slice(0, 10), DAY = 864e5, today = () => iso(Date.now() + 324e5);
+  const inMonth = m => EVENTS.filter(e => e[0].slice(0, 7) <= m && m <= e[1].slice(0, 7));
+  let ym = (EVENTS.find(e => e[1] >= today()) || [today()])[0].slice(0, 7); // 처음에는 다음 일정이 있는 달을 보여 준다
+  const on = s => inMonth(s.slice(0, 7)).length ? EVENTS.filter(e => e[0] <= s && s <= e[1]).map(e => [e[2], e[4], e[3]]) : MEET.filter(m => m[0] === new Date(s).getUTCDay()).map(m => [m[2], m[3], m[4]]);
+  const say = s => +s.slice(5, 7) + '월 ' + +s.slice(8) + '일 ' + ['주일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'][new Date(s).getUTCDay()];
+  function drawCal() {
+    const first = Date.parse(ym + '-01'), next = new Date(first); next.setUTCMonth(next.getUTCMonth() + 1);
+    $('#cal-month').textContent = +ym.slice(0, 4) + '년 ' + +ym.slice(5) + '월';
+    let h = '<span></span>'.repeat(new Date(first).getUTCDay());
+    for (let t = first; t < +next; t += DAY) { const s = iso(t), a = on(s);
+      h += '<button type="button" data-d="' + s + '"' + (s === today() ? ' class="today"' : '') + (a.length ? ' aria-haspopup="dialog"' : ' disabled') + ' aria-label="' + say(s) + (a.length ? ', 일정 ' + a.length + '개' : '') + '">' + +s.slice(8) + '<i>' + a.map(x => '<u class="sp ' + x[2] + '"></u>').join('') + '</i></button>'; }
+    $('#cal-days').innerHTML = h;
+    const key = [...new Map((inMonth(ym).length ? inMonth(ym).map(e => [e[2], e[3]]) : MEET.map(m => [m[2], m[4]])))];
+    $('#cal-key').innerHTML = key.map(k => '<span><u class="sp ' + k[1] + '"></u>' + k[0] + '</span>').join('');
+  }
+  $('.cal').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.move) { const d = new Date(ym + '-01'); d.setUTCMonth(d.getUTCMonth() + +b.dataset.move); ym = iso(d).slice(0, 7); drawCal(); return; }
+    openSheet(say(b.dataset.d), on(b.dataset.d).map(x => '<div class="day-ev">' + '<u class="sp ' + x[2] + '"></u>' + '<b>' + x[0] + '</b>' + (x[1] && '<p>' + x[1] + '</p>') + '</div>').join(''));
+  });
+  drawCal(); $('#calendar').hidden = false;
+  showNext(); document.addEventListener('visibilitychange', () => document.hidden || showNext());
+
+  const TABS = { '#top': ['#top', '#next', '#situ', '[aria-label="더 알아보기"]'], '#worship': ['#worship'], '-': ['.woven'] /* 폰은 아래 시설 찾기 메뉴가 대신한다 */, '#mailbox': ['#mailbox'], '#words': ['#words', '#depts', '#roadmap', '.photo.band', '#about', '[aria-label="사역 목표"]', 'footer.foot'] };
+  for (const t in TABS) TABS[t].forEach(q => { let e = $(q); while (e.parentElement !== document.body) e = e.parentElement; e.dataset.tab = t; });
+  document.body.classList.add('app');
+  const phone = matchMedia('(max-width: 640px)');
+  if (phone.matches) TABS['#words'].slice(0, -1).forEach(q => { let e = $(q); while (e.parentElement !== document.body) e = e.parentElement; $('footer.foot').before(e); }); // 새내기가 먼저 찾는 용어사전을 맨 앞에
+  function go() {
+    let el = null; try { el = location.hash && $(location.hash); } catch (e) {}
+    const box = el && el.closest('[data-tab]'), tab = box ? box.dataset.tab : '#top';
+    document.querySelectorAll('[data-tab]').forEach(e => e.classList.toggle('on', e.dataset.tab === tab));
+    document.querySelectorAll('.tabbar a').forEach(a => a.getAttribute('href') === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    if (!phone.matches) return;
+    if (box && '#' + el.id !== tab) el.scrollIntoView(); else scrollTo(0, 0);
+  }
+  addEventListener('hashchange', go); addEventListener('load', () => setTimeout(go)); go();
+  // 페이지 안 링크는 직접 옮긴다. 브라우저의 자동 스크롤과 겹치면 위치가 어긋난다
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a || !phone.matches) return;
+    e.preventDefault(); if (a.hash !== location.hash) history.pushState(null, '', a.hash); go(); });
+
+  const sheet = $('#sheet');
+  function openSheet(title, html) { $('#sheet-t').textContent = title; $('#sheet-b').innerHTML = html; sheet.showModal(); history.pushState({ sheet: 1 }, ''); }
+  if (phone.matches) document.querySelectorAll('.words dl, .dept-grid').forEach(box => {
+    const pks = document.createElement('div'), wrap = document.createElement('div'), say = document.createElement('div');
+    pks.className = 'pks'; pks.setAttribute('role', 'group'); say.className = 'say'; say.setAttribute('aria-live', 'polite');
+    pks.setAttribute('aria-label', box.matches('dl') ? '용어 고르기' : '국 고르기');
+    [...box.children].forEach((x, i) => {
+      const [name, ...rest] = x.children, d = document.createElement('div');
+      pks.insertAdjacentHTML('beforeend', '<button type="button" class="pk" aria-pressed="' + !i + '">' + name.innerHTML + '</button>');
+      d.className = i ? '' : 'on'; d.innerHTML = rest.map(r => r.matches('dd') ? '<p>' + r.innerHTML + '</p>' : r.outerHTML).join(''); say.append(d);
+    });
+    pks.addEventListener('click', e => { const b = e.target.closest('.pk'); if (!b) return;
+      [...pks.children].forEach((x, i) => { x.setAttribute('aria-pressed', x === b); say.children[i].classList.toggle('on', x === b); }); });
+    wrap.append(pks, say); box.after(wrap); box.classList.add('picked');
+  });
+  // 폰의 뒤로 가기로도 닫힌다
+  addEventListener('popstate', () => sheet.open && sheet.close());
+  const shut = () => history.back();
+  sheet.addEventListener('cancel', e => { e.preventDefault(); shut(); });
+  sheet.addEventListener('click', e => { if (e.target === sheet && e.clientY < sheet.getBoundingClientRect().top || e.target.closest('.sheet-x')) shut(); });
 })();
 </script>
 <script>

@@ -7,6 +7,10 @@
 <meta name="description" content="야베스 예배실과 시설 위치 찾기">
 <meta property="og:title" content="야베스 시설 찾기">
 <meta property="og:description" content="야베스 예배실과 시설 위치 찾기">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://yesjjuunn.github.io/jabez-guide/church.jpg">
+<meta property="og:image:width" content="1586">
+<meta property="og:image:height" content="992">
 <link rel="icon" type="image/png" href="logo.png">
 <style>
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
@@ -123,7 +127,7 @@ h1 span { color: var(--accent); }
 .map-title { font-weight: 600; }
 .map-title small { color: var(--muted); font-weight: 400; margin-left: 6px; }
 .zoom { display: flex; gap: 6px; }
-.zoom button { width: 34px; height: 34px; border-radius: 2px; border: 1px solid var(--line); background: var(--surface); font-weight: 600; }
+.zoom button { width: 44px; height: 44px; border-radius: 2px; border: 1px solid var(--line); background: var(--surface); font-weight: 600; }
 .zoom button:disabled { opacity: .4; cursor: default; }
 
 .viewport {
@@ -179,6 +183,60 @@ dl.facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 
 footer.foot { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--muted); }
 footer.foot button { background: none; border: 0; color: var(--muted); text-decoration: underline; padding: 0; font-size: 12.5px; }
+.tabbar { display: none; }
+@media (max-width: 640px) {
+  body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+  .back-home { display: none !important; }
+  .tabbar { position: fixed; z-index: 20; inset: auto 0 0; display: grid; grid-template-columns: repeat(5, 1fr); background: #FFFDF6; border-top: 1px solid #E6DCCB; padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .tabbar a { white-space: nowrap; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; line-height: 1.2; color: #6E625A; text-decoration: none; }
+  .tabbar svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .tabbar a[aria-current] { color: #9C3F22; font-weight: 700; }
+}
+@media (max-width: 640px) {
+  .pre, .hint { display: none; }
+  .floor-list .hint { display: inline; }
+  header.top { padding-block: 14px 10px; }
+  .eyebrow { display: none; }
+  h1 { font-size: 21px; }
+  .layout { gap: 10px; }
+  .search-col { position: relative; gap: 8px; }
+  .search { height: 48px; padding-inline: 14px; }
+  .search input::placeholder { font-size: 14px; }
+  .result-meta { position: absolute; right: 0; top: -32px; font-size: 12px; }
+  .results { max-height: 152px; gap: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  .results li + li { border-top: 1px solid var(--line); }
+  .result { grid-template-columns: 42px minmax(0, 1fr); gap: 12px; min-height: 54px; padding: 0 14px; border: 0; }
+  .result > span:last-child { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .floor-badge, .result[aria-current="true"] .floor-badge { width: 42px; height: 32px; font-size: 12.5px; }
+  .result .name { font-size: 14.5px; font-weight: 500; }
+  .result .where { font-size: 12px; white-space: nowrap; }
+  .empty { border: 0; padding: 14px; font-size: 13px; }
+  .map-col { gap: 8px; }
+  .selector { flex-direction: column; align-items: stretch; gap: 8px; }
+  .buildings { align-self: flex-start; padding: 3px; }
+  .buildings button { min-width: 84px; min-height: 42px; padding: 0 12px; font-size: 13.5px; }
+  .elevator { flex-wrap: nowrap; gap: 5px; }
+  .elevator .label { display: none; }
+  .elevator button { flex: 1; min-width: 0; width: auto; height: 48px; padding: 0; border-width: 1px; border-radius: var(--radius); font-size: 13px; }
+  .elevator button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+  .elevator button.has-target::after { width: 6px; height: 6px; }
+  .elevator button[aria-pressed="true"]::after { background: var(--accent-ink); }
+  .map-card { position: relative; overflow: visible; margin-inline: -16px; border-inline: 0; border-radius: 0; }
+  .map-title { display: none; } /* 고른 건물과 층은 바로 위 버튼에 보인다 */
+  .map-head { position: absolute; right: 10px; top: -115px; padding: 0; border: 0; } /* 건물 버튼과 같은 줄 오른쪽 */
+  .zoom { gap: 0; }
+  .zoom button { height: 48px; border: 0; background: none; font-size: 19px; }
+  .floor-list { flex-wrap: nowrap; overflow-x: auto; padding: 8px 16px; scrollbar-width: none; }
+  .floor-list > * { flex: none; }
+  .floor-list .label { display: none; }
+  .floor-list > .chip-btn { flex: 1 0 auto; min-width: 84px; min-height: 48px; padding-inline: 16px; font-size: 13px; }
+  .panel { padding: 14px 16px; gap: 8px; font-size: 14px; }
+  .panel h2 { font-size: 20px; }
+  .panel .loc { font-size: 13px; }
+  dl.facts { font-size: 13px; gap: 5px 14px; }
+  dl.facts > :nth-child(-n+6) { display: none; } /* 건물·층·호수는 바로 위 줄에 이미 있다 */
+}
+@media (max-width: 350px) { .buildings button { min-width: 0; } }
 </style>
 </head>
 <body>
@@ -949,7 +1007,7 @@ footer.foot button { background: none; border: 0; color: var(--muted); text-deco
   <header class="top">
     <div class="brand">
       <span class="eyebrow">수영로교회 청년1팀 JABEZ</span>
-      <h1>야베스 새내기 안내 가이드 <span>· 시설 찾기</span></h1>
+      <h1><span class="pre" style="color:inherit">야베스 새내기 안내 가이드 </span><span><span class="pre">· </span>시설 찾기</span></h1>
     </div>
   </header>
 
@@ -1021,6 +1079,7 @@ footer.foot button { background: none; border: 0; color: var(--muted); text-deco
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const norm = s => String(s || '').toLowerCase().replace(/\s+/g, '');
 
+  const roomLabel = f => f.roomNumber && !f.name.includes(f.roomNumber) ? ' · ' + esc(f.roomNumber) + '호' : '';
   const hasPin = f => f && f.markerXPercent != null && f.markerYPercent != null;
 
   function search(q) {
@@ -1048,7 +1107,7 @@ footer.foot button { background: none; border: 0; color: var(--muted); text-deco
       const fl = floor(f.floorId) || {}; const b = building(f.buildingId) || {};
       return `<li><button type="button" class="result" data-id="${esc(f.id)}" aria-current="${f.id === state.facilityId}">
         <span class="floor-badge">${esc(fl.label || '?')}</span>
-        <span><span class="name">${esc(f.name)}${f.roomNumber ? ' · ' + esc(f.roomNumber) + '호' : ''}</span>
+        <span><span class="name">${esc(f.name)}${roomLabel(f)}</span>
         <span class="where">${esc(b.name)} ${esc(fl.name)}</span></span>
       </button></li>`;
     }).join('');
@@ -1135,7 +1194,7 @@ footer.foot button { background: none; border: 0; color: var(--muted); text-deco
     el.innerHTML = `
       <div>
         <h2>${esc(f.name)}</h2>
-        <div class="loc">${esc(b.name)} · ${esc(fl.name)}${f.roomNumber ? ' · ' + esc(f.roomNumber) + '호' : ''}</div>
+        <div class="loc">${esc(b.name)} · ${esc(fl.name)}${roomLabel(f)}</div>
       </div>
       <span class="status ${esc(status)}">${esc(STATUS[status] || status)}</span>
       ${f.description ? `<p style="margin:0">${esc(f.description)}</p>` : ''}
@@ -1161,7 +1220,7 @@ footer.foot button { background: none; border: 0; color: var(--muted); text-deco
     if (window.matchMedia('(max-width: 860px)').matches) {
       const card = document.querySelector('.map-card');
       const r = card.getBoundingClientRect();
-      if (r.top < 0 || r.top > window.innerHeight * 0.35) {
+      if (r.top < 0 || r.top > window.innerHeight * 0.5) {
         card.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
       }
     }
@@ -1191,5 +1250,6 @@ footer.foot button { background: none; border: 0; color: var(--muted); text-deco
   renderAll();
 })();
 </script>
+<nav class="tabbar" aria-label="아래 메뉴"><a href="index.html#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5.5v-6h-5v6H4z"/></svg>홈</a><a href="index.html#worship"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>모임</a><a href="index.html#words"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.500 4 5v13.500c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500V20"/></svg>알아보기</a><a href="index.html#mailbox"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="6" width="17" height="12.500" rx="2"/><path d="m4 7.500 8 6 8-6"/></svg>우체통</a><a href="find.html" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>시설 찾기</a></nav>
 </body>
 </html>

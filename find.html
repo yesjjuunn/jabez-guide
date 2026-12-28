@@ -136,7 +136,6 @@ h1 span { color: var(--accent); }
 }
 .stage { position: relative; transform-origin: 0 0; }
 .stage img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
-.viewport.picking { cursor: crosshair; }
 
 .marker { position: absolute; width: 0; height: 0; pointer-events: none; }
 .marker .dot {
@@ -147,8 +146,6 @@ h1 span { color: var(--accent); }
   position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%;
   border: 2px solid var(--accent); opacity: .6; animation: pulse 1.8s ease-out infinite;
 }
-.marker.draft .dot { background: var(--warn); }
-.marker.draft .ring { border-color: var(--warn); }
 @keyframes pulse { from { transform: scale(.5); opacity: .8; } to { transform: scale(1.4); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .marker .ring { animation: none; } }
 
@@ -172,7 +169,6 @@ h1 span { color: var(--accent); }
 .status { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 2px; font-size: 12.5px; font-weight: 600; width: fit-content; }
 .status.verified { background: var(--ok-soft); color: var(--ok); }
 .status.floor-only, .status.unverified { background: var(--warn-soft); color: var(--warn); }
-.status.draft { background: var(--warn-soft); color: var(--warn); }
 .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 dl.facts { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 16px; font-size: 14px; }
 dl.facts dt { color: var(--muted); }
@@ -180,14 +176,6 @@ dl.facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 .notice { font-size: 13.5px; background: var(--warn-soft); color: var(--fg); padding: 10px 12px; border-radius: 2px; }
 
 /* Admin */
-.admin { background: var(--surface); border: 1px dashed var(--warn); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
-.admin h3 { margin: 0; font-size: 15px; }
-.admin p { margin: 0; font-size: 13.5px; color: var(--muted); }
-.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 2px; padding: 8px 12px; font-size: 14px; font-weight: 500; }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
-.coords { font-family: var(--font-mono); font-size: 13px; font-variant-numeric: tabular-nums; }
-textarea#export-box { width: 100%; min-height: 180px; font-family: var(--font-mono); font-size: 12px; border: 1px solid var(--line); border-radius: 2px; padding: 10px; background: var(--sunken); }
 
 footer.foot { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--muted); }
 footer.foot button { background: none; border: 0; color: var(--muted); text-decoration: underline; padding: 0; font-size: 12.5px; }
@@ -508,13 +496,12 @@ footer.foot button { background: none; border: 0; color: var(--muted); text-deco
    "name": "십계명홀",
    "aliases": [
     "새내기 학교",
-    "이륙기 학교",
-    "사랑모임"
+    "이륙기 학교"
    ],
    "buildingId": "edu",
    "floorId": "edu-3f",
    "roomNumber": null,
-   "description": "작년 새내기 학교(사랑모임)가 주일 오후 3시에 모인 곳이에요.",
+   "description": "작년 새내기 학교가 주일 오후 3시에 모인 곳이에요.",
    "mapImage": "edu-3f.jpg",
    "markerXPercent": 73.7,
    "markerYPercent": 24.5,
@@ -639,11 +626,13 @@ footer.foot button { background: none; border: 0; color: var(--muted); text-deco
   {
    "id": "main-b1-사랑부실",
    "name": "사랑부실",
-   "aliases": [],
+   "aliases": [
+    "사랑모임"
+   ],
    "buildingId": "main",
    "floorId": "main-b1",
    "roomNumber": null,
-   "description": "",
+   "description": "사랑모임 장소예요. 주일 오후 3시.",
    "mapImage": "main-b1.jpg",
    "markerXPercent": 32.5,
    "markerYPercent": 18.5,
@@ -996,32 +985,11 @@ footer.foot button { background: none; border: 0; color: var(--muted); text-deco
 
       <article class="panel" id="panel" aria-live="polite"></article>
 
-      <section class="admin" id="admin" hidden>
-        <h3>관리자 모드 · 핀 위치 찍기</h3>
-        <p>시설을 고른 뒤 도면에서 실제 위치를 누르면 임시 핀이 찍혀요. 좌표는 이 기기에만 저장되고, 아래 '데이터 내보내기'로 복사해 전달하면 확정 데이터에 반영할 수 있어요.</p>
-        <div class="row">
-          <span class="coords" id="pick-coords">선택한 좌표 없음</span>
-        </div>
-        <div class="row">
-          <button type="button" class="btn" id="clear-draft">이 시설 임시 핀 지우기</button>
-          <label class="btn" for="local-image">이 층 도면 파일 불러오기</label>
-          <input type="file" id="local-image" accept="image/*" hidden>
-          <button type="button" class="btn primary" id="export">데이터 내보내기</button>
-        </div>
-        <div id="export-wrap" hidden>
-          <textarea id="export-box" readonly></textarea>
-          <div class="row">
-            <button type="button" class="btn primary" id="copy-export">복사</button>
-            <span class="hint" id="copy-msg"></span>
-          </div>
-        </div>
-      </section>
     </section>
   </div>
 
   <footer class="foot">
     <span>도면 출처: 수영로교회 홈페이지 시설안내 · 핀 위치는 직접 확인한 곳만 표시돼요.</span>
-    <button type="button" id="admin-toggle">관리자 모드 켜기</button>
   </footer>
 </div>
 
@@ -1029,12 +997,10 @@ footer.foot button { background: none; border: 0; color: var(--muted); text-deco
 <script>
 (function () {
   const DATA = JSON.parse(document.getElementById('facility-data').textContent);
-  const DRAFT_KEY = 'jabez-guide-pin-drafts';
 
   const STATUS = {
     'verified': '도면에서 위치 확인됨',
     'floor-only': '층 확인 · 도면 위치 확인 전',
-    'draft': '임시 핀 · 검증 필요',
     'unverified': '미확인'
   };
 
@@ -1043,40 +1009,23 @@ footer.foot button { background: none; border: 0; color: var(--muted); text-deco
     floorId: 'main-b1',
     facilityId: 'main-b1-사랑홀',
     query: '',
-    admin: false,
-    drafts: loadDrafts(),
-    localImages: {},
-    failedImages: {},
-    lastPick: null
+    failedImages: {}
   };
   let pz = null;
-
-  function loadDrafts() {
-    try { return JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}') || {}; } catch (e) { return {}; }
-  }
-  function saveDrafts() {
-    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(state.drafts)); } catch (e) { /* 저장 불가 환경 */ }
-  }
 
   const byId = (list, id) => list.find(x => x.id === id);
   const building = id => byId(DATA.buildings, id);
   const floor = id => byId(DATA.floors, id);
+  const facility = id => byId(DATA.facilities, id);
   const floorsOf = bId => DATA.floors.filter(f => f.buildingId === bId);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const norm = s => String(s || '').toLowerCase().replace(/\s+/g, '');
 
-  function facility(id) {
-    const f = byId(DATA.facilities, id);
-    if (!f) return null;
-    const d = state.drafts[id];
-    if (d && (f.markerXPercent == null)) return Object.assign({}, f, { markerXPercent: d.x, markerYPercent: d.y, verificationStatus: 'draft' });
-    return f;
-  }
   const hasPin = f => f && f.markerXPercent != null && f.markerYPercent != null;
 
   function search(q) {
     const n = norm(q);
-    const all = DATA.facilities.map(f => facility(f.id));
+    const all = DATA.facilities;
     if (!n) return all;
     return all.filter(f => {
       const fl = floor(f.floorId) || {};
@@ -1121,9 +1070,9 @@ footer.foot button { background: none; border: 0; color: var(--muted); text-deco
   function renderMap() {
     const fl = floor(state.floorId);
     const b = building(state.buildingId);
-    document.getElementById('map-title').innerHTML = `${esc(b.name)} ${esc(fl.name)}<small>${fl.mapImage || state.localImages[fl.id] ? '확대·이동 가능' : '도면 준비 중'}</small>`;
+    document.getElementById('map-title').innerHTML = `${esc(b.name)} ${esc(fl.name)}<small>${fl.mapImage ? '확대·이동 가능' : '도면 준비 중'}</small>`;
     const area = document.getElementById('map-area');
-    const src = state.localImages[fl.id] || (state.failedImages[fl.id] ? null : fl.mapImage);
+    const src = state.failedImages[fl.id] ? null : fl.mapImage;
     if (pz) { try { pz.destroy(); } catch (e) {} pz = null; }
 
     if (!src) {
@@ -1142,14 +1091,13 @@ footer.foot button { background: none; border: 0; color: var(--muted); text-deco
 
     const f = facility(state.facilityId);
     const showPin = f && f.floorId === fl.id && hasPin(f);
-    area.innerHTML = `<div class="viewport${state.admin ? ' picking' : ''}" id="viewport">
+    area.innerHTML = `<div class="viewport" id="viewport">
       <div class="stage" id="stage">
         <img id="map-img" src="${esc(src)}" alt="${esc(b.name)} ${esc(fl.name)} 층별 안내도" draggable="false">
-        ${showPin ? `<div class="marker${f.verificationStatus === 'draft' ? ' draft' : ''}" style="left:${f.markerXPercent}%;top:${f.markerYPercent}%"><span class="ring"></span><span class="dot"></span></div>` : ''}
+        ${showPin ? `<div class="marker" style="left:${f.markerXPercent}%;top:${f.markerYPercent}%"><span class="ring"></span><span class="dot"></span></div>` : ''}
       </div></div>`;
     const img = document.getElementById('map-img');
     img.addEventListener('error', () => {
-      if (state.localImages[fl.id]) return;
       state.failedImages[fl.id] = true; renderMap();
     }, { once: true });
 
@@ -1162,17 +1110,6 @@ footer.foot button { background: none; border: 0; color: var(--muted); text-deco
     } else {
       setZoomEnabled(false);
     }
-    let down = null;
-    vp.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY }; }, true);
-    vp.addEventListener('pointerup', e => {
-      if (!down || !state.admin) return;
-      const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y); down = null;
-      if (moved > 6) return;
-      const r = img.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100;
-      if (x < 0 || x > 100 || y < 0 || y > 100) return;
-      placeDraft(x, y);
-    }, true);
   }
 
   function setZoomEnabled(on) {
@@ -1195,7 +1132,6 @@ footer.foot button { background: none; border: 0; color: var(--muted); text-deco
     const status = f.verificationStatus || 'unverified';
     let notice = '';
     if (!hasPin(f)) notice = `<div class="notice">도면 속 정확한 위치는 아직 확인 전이에요. ${esc(b.name)} ${esc(fl.name)}까지 오신 뒤 현장 안내를 따라 주세요.</div>`;
-    else if (status === 'draft') notice = `<div class="notice">관리자가 임시로 찍은 위치예요. 검증이 끝나면 확정 표시로 바뀌어요.</div>`;
     el.innerHTML = `
       <div>
         <h2>${esc(f.name)}</h2>
@@ -1213,17 +1149,8 @@ footer.foot button { background: none; border: 0; color: var(--muted); text-deco
       </dl>`;
   }
 
-  function renderAdmin() {
-    document.getElementById('admin').hidden = !state.admin;
-    document.getElementById('admin-toggle').textContent = state.admin ? '관리자 모드 끄기' : '관리자 모드 켜기';
-    const d = state.drafts[state.facilityId];
-    document.getElementById('pick-coords').textContent = d
-      ? `${(facility(state.facilityId) || {}).name} · X ${d.x.toFixed(1)}% · Y ${d.y.toFixed(1)}%`
-      : '선택한 시설의 임시 핀 없음 · 도면을 눌러 찍어 주세요';
-  }
-
   function renderAll() {
-    renderResults(); renderBuildings(); renderFloors(); renderMap(); renderFloorList(); renderPanel(); renderAdmin();
+    renderResults(); renderBuildings(); renderFloors(); renderMap(); renderFloorList(); renderPanel();
   }
 
   /* ---------- 동작 ---------- */
@@ -1248,29 +1175,6 @@ footer.foot button { background: none; border: 0; color: var(--muted); text-deco
   }
   function selectFloor(id) { state.floorId = id; renderAll(); }
 
-  function placeDraft(x, y) {
-    const f = byId(DATA.facilities, state.facilityId);
-    if (!f) return;
-    if (f.floorId !== state.floorId) {
-      document.getElementById('pick-coords').textContent = `${f.name}은(는) ${floor(f.floorId).name} 시설이에요. 해당 층 도면에서 찍어 주세요.`;
-      return;
-    }
-    state.drafts[f.id] = { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, floorId: state.floorId, at: new Date().toISOString() };
-    saveDrafts(); renderAll();
-  }
-
-  function exportData() {
-    const out = JSON.parse(JSON.stringify(DATA));
-    out.facilities.forEach(f => {
-      const d = state.drafts[f.id];
-      if (d && f.markerXPercent == null) { f.markerXPercent = d.x; f.markerYPercent = d.y; f.verificationStatus = 'draft'; }
-    });
-    const box = document.getElementById('export-box');
-    box.value = JSON.stringify(out, null, 2);
-    document.getElementById('export-wrap').hidden = false;
-    document.getElementById('copy-msg').textContent = '';
-  }
-
   document.getElementById('q').addEventListener('input', e => { state.query = e.target.value; renderResults(); });
   document.getElementById('q').addEventListener('keydown', e => {
     if (e.key === 'Enter') { const r = search(state.query); if (r[0]) selectFacility(r[0].id); }
@@ -1283,20 +1187,6 @@ footer.foot button { background: none; border: 0; color: var(--muted); text-deco
   document.getElementById('zoom-in').addEventListener('click', () => pz && pz.zoomIn());
   document.getElementById('zoom-out').addEventListener('click', () => pz && pz.zoomOut());
   document.getElementById('zoom-reset').addEventListener('click', () => pz && pz.reset());
-  document.getElementById('admin-toggle').addEventListener('click', () => { state.admin = !state.admin; renderAll(); });
-  document.getElementById('clear-draft').addEventListener('click', () => { delete state.drafts[state.facilityId]; saveDrafts(); renderAll(); });
-  document.getElementById('local-image').addEventListener('change', e => {
-    const file = e.target.files && e.target.files[0]; if (!file) return;
-    state.localImages[state.floorId] = URL.createObjectURL(file);
-    e.target.value = ''; renderMap();
-  });
-  document.getElementById('export').addEventListener('click', exportData);
-  document.getElementById('copy-export').addEventListener('click', () => {
-    const box = document.getElementById('export-box'); const msg = document.getElementById('copy-msg');
-    const done = () => { msg.textContent = '복사했어요.'; };
-    const fallback = () => { box.focus(); box.select(); msg.textContent = '자동 복사가 안 돼서 전체 선택해 뒀어요. 길게 눌러 복사해 주세요.'; };
-    try { navigator.clipboard.writeText(box.value).then(done, fallback); } catch (err) { fallback(); }
-  });
 
   renderAll();
 })();

@@ -777,7 +777,9 @@ void main() {
     const b = e.target.closest('.chip'); if (!b) return;
     ev = b.dataset.ev; document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', String(x === b))); draw();
   });
-  load(BOARD).then(rows => { answers = rows.filter(r => r[2] && r[3]); draw(); }).catch(err => console.warn('[mailbox] 게시판을 못 불러왔어요', err));
+  // 게시판 탭은 응답 시트를 수식으로 가져와서, 구글이 가끔 제목 줄만 보낸다. 비었거나 실패하면 두 번 더 읽는다
+  const loadBoard = left => load(BOARD).then(rows => rows.filter(r => r[2] && r[3])).then(a => a.length || !left ? a : loadBoard(left - 1), err => { if (!left) throw err; return loadBoard(left - 1); });
+  loadBoard(2).then(a => { answers = a; draw(); }).catch(err => console.warn('[mailbox] 게시판을 못 불러왔어요', err));
   load(FOOD).then(rows => {
     const food = rows.filter(r => r[0]).map(r => [r[0], +r[1] || 0]).sort((a, b) => b[1] - a[1]).slice(0, 5);
     if (!food.length) return;

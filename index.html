@@ -463,7 +463,8 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 30; pointer-event
     <p class="row main"><span class="when">주일 오후 5시</span><span class="dot-sep"> · </span><span class="what">야베스 예배</span><small>본당 지하 1층 사랑홀 · 예배 전 기도회 4시 45분쯤</small></p>
     <p class="row main"><span class="when">주일 오후 3시</span><span class="dot-sep"> · </span><span class="what">사랑모임</span><small>본당 지하 1층 사랑부실<span class="lg"> · 가장 작은 소그룹인 사랑에서 함께 나누고 교제해요. 새내기도 예배와 사랑모임에 함께하며 적응해요.</span></small></p>
     <p class="row"><span class="when">금요일 저녁 7시</span><span class="dot-sep"> · </span><span class="what">하트기도회</span><small>교육관 7층 제자홀</small></p>
-    <p class="row"><span class="when">매일 새벽 5시</span><span class="dot-sep"> · </span><span class="what">업드림 새벽예배</span><small>교육관 6층 열매홀</small></p>
+    <p class="row"><span class="when">금요일 저녁 9시</span><span class="dot-sep"> · </span><span class="what">금요철야</span><small>본당 2층 은혜홀</small></p>
+    <p class="row"><span class="when">매일 새벽 5시 50분</span><span class="dot-sep"> · </span><span class="what">업드림 새벽예배</span><small>교육관 6층 열매홀</small></p>
     <p class="row"><span class="when">매달 마지막 주</span><span class="dot-sep"> · </span><span class="what">더원예배</span><small>부울경 청년연합예배를 우리 교회에서 드려요</small></p>
   </div>
 </section>
@@ -911,7 +912,7 @@ void main() {
 (function () {
   const $ = s => document.querySelector(s);
   // 다음 모임: 요일(0=주일), 시, 이름, 장소, 달력 색. 매일 있는 새벽예배와 날짜가 정해지지 않은 더원예배는 뺀다
-  const MEET = [[0, 15, '사랑모임', '주일 오후 3시 · 본당 지하 1층 사랑부실', 'school'], [0, 17, '야베스 예배', '주일 오후 5시 · 본당 지하 1층 사랑홀', 'jabez'], [5, 19, '하트기도회', '금요일 저녁 7시 · 교육관 7층 제자홀', 'pray'], [5, 20 + 50 / 60, '금요철야', '금요일 저녁 8시 50분 · 본당 2층 은혜홀', 'night']];
+  const MEET = [[0, 15, '사랑모임', '주일 오후 3시 · 본당 지하 1층 사랑부실', 'school'], [0, 17, '야베스 예배', '주일 오후 5시 · 본당 지하 1층 사랑홀', 'jabez'], [5, 19, '하트기도회', '금요일 저녁 7시 · 교육관 7층 제자홀', 'pray'], [5, 21, '금요철야', '금요일 저녁 9시 · 본당 2층 은혜홀', 'night']];
   // 2027-01-03 까지는 새내기가 처음 만나는 날을 알려 주고, 그 뒤에는 매주 모임을 알려 준다
   const FIRST = ['2027-01-03', '새내기 야베스 첫 예배', '1월 3일 주일 오후 5시 · 본당 지하 1층 사랑홀<br>오후 3시에는 사랑부실에서 27기 학교'];
   window.nextMeet = now => { const k = new Date(now + 324e5), h = k.getUTCHours() + k.getUTCMinutes() / 60, s = iso(+k); // 한국 시각
@@ -928,7 +929,7 @@ void main() {
     ...D(['03', '10', '17'], '27기 학교', 'school', '주일 오후 3시 · 본당 지하 1층 사랑부실 · 새내기 전용'),
     ...D(['03'], '새내기 야베스 첫 예배', 'first', '주일 오후 5시 · 본당 지하 1층 사랑홀'),
     ...D(['08', '15', '22', '29'], '하트기도회', 'pray', '금요일 저녁 7시 · 교육관 7층 제자홀'),
-    ...D(['08', '15', '22', '29'], '금요철야', 'night', '금요일 저녁 8시 50분 · 본당 2층 은혜홀'),
+    ...D(['08', '15', '22', '29'], '금요철야', 'night', '금요일 저녁 9시 · 본당 2층 은혜홀'),
     ...D(['24'], '27기 축제', 'fest'),
     ...D(['10', '17', '24', '31'], '야베스 예배', 'jabez', '주일 오후 5시 · 본당 지하 1층 사랑홀')
   ].sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);

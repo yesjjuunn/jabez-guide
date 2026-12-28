@@ -315,24 +315,6 @@ footer.foot button { background: none; border: 0; color: var(--muted); text-deco
  ],
  "facilities": [
   {
-   "id": "eunhye-hall",
-   "name": "은혜홀",
-   "aliases": [
-    "야베스 예배",
-    "주일 예배",
-    "청년1팀 예배"
-   ],
-   "buildingId": "main",
-   "floorId": "main-2f",
-   "roomNumber": null,
-   "description": "야베스(청년1팀) 주일 예배 장소예요. 주일 오후 5시.",
-   "mapImage": "main-2f.jpg",
-   "markerXPercent": null,
-   "markerYPercent": null,
-   "verificationStatus": "floor-only",
-   "sourceUrl": "https://www.instagram.com/jabez4910"
-  },
-  {
    "id": "jeja-hall",
    "name": "제자홀",
    "aliases": [
@@ -671,11 +653,15 @@ footer.foot button { background: none; border: 0; color: var(--muted); text-deco
   {
    "id": "main-b1-사랑홀",
    "name": "사랑홀",
-   "aliases": [],
+   "aliases": [
+    "야베스 예배",
+    "주일 예배",
+    "청년1팀 예배"
+   ],
    "buildingId": "main",
    "floorId": "main-b1",
    "roomNumber": null,
-   "description": "",
+   "description": "야베스(청년1팀) 주일 예배 장소예요. 주일 오후 5시.",
    "mapImage": "main-b1.jpg",
    "markerXPercent": 66.9,
    "markerYPercent": 23.6,
@@ -984,7 +970,7 @@ footer.foot button { background: none; border: 0; color: var(--muted); text-deco
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
         <input id="q" type="search" placeholder="예배실 이름, 호수, 모임 이름" autocomplete="off" aria-label="장소 검색">
       </label>
-      <p class="hint">예: 은혜홀, 새벽예배, 하트기도회, 7층</p>
+      <p class="hint">예: 사랑홀, 새벽예배, 하트기도회, 7층</p>
       <div class="result-meta"><span id="result-count"></span></div>
       <ul class="results" id="results"></ul>
     </section>
@@ -1054,8 +1040,8 @@ footer.foot button { background: none; border: 0; color: var(--muted); text-deco
 
   const state = {
     buildingId: 'main',
-    floorId: 'main-2f',
-    facilityId: 'eunhye-hall',
+    floorId: 'main-b1',
+    facilityId: 'main-b1-사랑홀',
     query: '',
     admin: false,
     drafts: loadDrafts(),

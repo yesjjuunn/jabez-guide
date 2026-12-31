@@ -131,7 +131,7 @@ h1 span { color: var(--accent); }
 .zoom button:disabled { opacity: .4; cursor: default; }
 
 .viewport {
-  position: relative; overflow: hidden; touch-action: none;
+  position: relative; overflow: hidden; touch-action: pan-y;
   background-color: var(--sunken);
   background-image:
     linear-gradient(var(--line) 1px, transparent 1px),
@@ -203,7 +203,7 @@ footer.foot button { background: none; border: 0; color: var(--muted); text-deco
   .search { height: 48px; padding-inline: 14px; }
   .search input::placeholder { font-size: 14px; }
   .result-meta { position: absolute; right: 0; top: -32px; font-size: 12px; }
-  .results { max-height: 152px; gap: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  .results { overscroll-behavior: auto; max-height: 152px; gap: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
   .results li + li { border-top: 1px solid var(--line); }
   .result { grid-template-columns: 42px minmax(0, 1fr); gap: 12px; min-height: 54px; padding: 0 14px; border: 0; }
   .result > span:last-child { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
@@ -1180,7 +1180,9 @@ footer.foot button { background: none; border: 0; color: var(--muted); text-deco
     const stage = document.getElementById('stage');
     const vp = document.getElementById('viewport');
     if (window.Panzoom) {
-      pz = Panzoom(stage, { maxScale: 5, minScale: 1, contain: 'outside', step: 0.4 });
+      // 확대하지 않았을 때는 도면 위를 밀어도 페이지가 내려가고, 확대했을 때만 손가락으로 도면을 옮긴다
+      const p = pz = Panzoom(stage, { maxScale: 5, minScale: 1, contain: 'outside', step: 0.4, touchAction: 'pan-y' });
+      stage.addEventListener('panzoomchange', e => p.setOptions({ touchAction: e.detail.scale > 1.01 ? 'none' : 'pan-y' }));
       vp.addEventListener('wheel', e => { pz.zoomWithWheel(e); }, { passive: false });
       setZoomEnabled(true);
     } else {

@@ -925,7 +925,8 @@ void main() {
     const e = EVENTS.find(e => e[0] === iso(+k + d * DAY) && e[3] === m[4]); // 그날 달력에 다른 이름(27기 학교)으로 있으면 그 이름으로
     return { name: e ? e[2] : m[2], info: e && e[4] || m[3], d }; };
   const showNext = () => { const { name, info, d } = nextMeet(Date.now());
-    $('#next-when').textContent = d ? d === 1 ? '내일' : d + '일 뒤' : '오늘'; $('#next-name').textContent = name; $('#next-info').innerHTML = info; $('#next').hidden = false; };
+    $('#next-when').textContent = d ? d === 1 ? '내일' : d + '일 뒤' : '오늘'; $('#next-name').textContent = name; $('#next-info').innerHTML = info;
+    const hall = info.match(/층 ([^\s<]+)/); $('.next-go .btn-dark').href = 'find.html' + (hall ? '#' + hall[1] : ''); $('#next').hidden = false; }; // 그 모임 장소의 도면으로 바로 연다
 
   // 달력 일정: [시작 날짜, 끝 날짜, 이름, 색, 시간과 장소]. 확인된 것만 넣는다. 여기에 일정이 있는 달은 이 일정만 보여 준다
   const D = (days, name, c, info = '') => days.map(d => ['2027-01-' + d, '2027-01-' + d, name, c, info]);

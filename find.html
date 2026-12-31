@@ -803,6 +803,23 @@ footer.foot button { background: none; border: 0; color: var(--muted); text-deco
    "sourceUrl": "https://www.sooyoungro.org/main/new-layout/syrguide/facilities.jsp"
   },
   {
+   "id": "main-2f-은혜홀",
+   "name": "은혜홀",
+   "aliases": [
+    "금요철야",
+    "금철"
+   ],
+   "buildingId": "main",
+   "floorId": "main-2f",
+   "roomNumber": null,
+   "description": "금요철야 장소예요. 매주 금요일 저녁 9시.",
+   "mapImage": "main-2f.jpg",
+   "markerXPercent": 63,
+   "markerYPercent": 31,
+   "verificationStatus": "verified",
+   "sourceUrl": "https://www.sooyoungro.org/main/new-layout/syrguide/facilities.jsp"
+  },
+  {
    "id": "main-2f-새가족실",
    "name": "새가족실",
    "aliases": [],
@@ -1247,7 +1264,14 @@ footer.foot button { background: none; border: 0; color: var(--muted); text-deco
   document.getElementById('zoom-out').addEventListener('click', () => pz && pz.zoomOut());
   document.getElementById('zoom-reset').addEventListener('click', () => pz && pz.reset());
 
-  renderAll();
+  // 홈의 "가는 길 찾기"가 find.html#은혜홀 처럼 장소 이름을 붙여 보낸다
+  function fromHash() {
+    let name = ''; try { name = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+    const f = DATA.facilities.find(x => x.name === name);
+    if (f) { state.facilityId = f.id; state.buildingId = f.buildingId; state.floorId = f.floorId; }
+    renderAll();
+  }
+  addEventListener('hashchange', fromHash); fromHash();
 })();
 </script>
 <nav class="tabbar" aria-label="아래 메뉴"><a href="index.html#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5.5v-6h-5v6H4z"/></svg>홈</a><a href="index.html#worship"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>모임</a><a href="index.html#words"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.500 4 5v13.500c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500V20"/></svg>알아보기</a><a href="index.html#mailbox"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="6" width="17" height="12.500" rx="2"/><path d="m4 7.500 8 6 8-6"/></svg>우체통</a><a href="find.html" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>시설 찾기</a></nav>
